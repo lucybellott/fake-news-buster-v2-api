@@ -1,0 +1,32 @@
+{
+  "name": "fake-news-buster-v2-api",
+  "version": "1.0.0",
+  "description": "REST API for an AI-powered fact-checking application",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucybellott/fake-news-buster-v2-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lucybellott/fake-news-buster-v2-api/issues"
+  },
+  "homepage": "https://github.com/lucybellott/fake-news-buster-v2-api#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
