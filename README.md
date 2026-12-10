@@ -17,3 +17,13 @@ Check it's running:
 ```
 curl http://localhost:3000/health
 ```
+
+## Extracting claims
+
+`POST /claims/extract` takes a JSON body with a `text` string of up to 20,000 characters. It only validates the input for now, so valid requests get `501 Not Implemented`.
+
+```
+curl -i http://localhost:3000/claims/extract \
+  -H "Content-Type: application/json" \
+  -d '{"text": "The Eiffel Tower is in Paris."}'
+```
