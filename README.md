@@ -12,6 +12,8 @@ npm run build    # compile TypeScript to dist/
 npm start        # run the compiled build
 ```
 
+Claim extraction needs a Gemini API key from Google AI Studio. Copy `.env.example` to `.env`, add your key, and restart the server. On the free tier, use public articles only: Google may use and review what you send.
+
 Check it's running:
 
 ```
@@ -20,7 +22,7 @@ curl http://localhost:3000/health
 
 ## Extracting claims
 
-`POST /claims/extract` takes a JSON body with a `text` string of up to 20,000 characters. It only validates the input for now, so valid requests get `501 Not Implemented`.
+`POST /claims/extract` takes a JSON body with a `text` string of up to 20,000 characters. It returns `{"claims": [{"id", "claim", "originalSentence"}]}`. Errors return `{"error", "code"}`.
 
 ```
 curl -i http://localhost:3000/claims/extract \

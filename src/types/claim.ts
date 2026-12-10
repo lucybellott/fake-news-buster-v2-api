@@ -1,0 +1,15 @@
+// What any AI provider gives us.
+export interface ExtractedClaim {
+  claim: string;
+  originalSentence: string;
+}
+
+// What we send to the apps.
+export interface Claim extends ExtractedClaim {
+  id: string;
+}
+
+// Any AI provider must offer this, so Gemini can be swapped out.
+export interface ClaimExtractor {
+  extractClaims(text: string): Promise<ExtractedClaim[]>;
+}
