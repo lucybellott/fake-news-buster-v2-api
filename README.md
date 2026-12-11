@@ -22,7 +22,9 @@ curl http://localhost:3000/health
 
 ## Extracting claims
 
-`POST /claims/extract` takes a JSON body with a `text` string of up to 20,000 characters. It returns `{"claims": [{"id", "claim", "originalSentence"}]}`. Errors return `{"error", "code"}`.
+`POST /claims/extract` takes a JSON body with a `text` string of up to 20,000 characters. It returns `{"claims": [{"id", "claim", "originalSentence", "verdict", "explanation"}]}`. Errors return `{"error", "code"}`.
+
+`verdict` is `supported`, `mixed`, `contradicted` or `insufficient`. For now it is the AI model's own judgment: no search is done and no sources are checked, so it can be wrong or out of date.
 
 ```
 curl -i http://localhost:3000/claims/extract \

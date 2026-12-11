@@ -1,9 +1,21 @@
 import { randomUUID } from "node:crypto";
-import type { Claim } from "../types/claim.js";
+import { VERDICTS, type Claim, type Verdict } from "../types/claim.js";
 import { ApiError } from "../errors/ApiError.js";
 
 const MAX_CLAIMS = 20;
 const MAX_CLAIM_LENGTH = 500;
+const MAX_EXPLANATION_LENGTH = 1_000;
+
+// A verdict is only kept when it is one we know and comes with an explanation.
+function assessment(verdict: unknown, explanation: unknown): Pick<Claim, "verdict" | "explanation"> {
+  const known = VERDICTS.includes(verdict as Verdict);
+  const text = typeof explanation === "string" ? explanation.trim() : "";
+
+  if (!known || !text || text.length > MAX_EXPLANATION_LENGTH) {
+    return { verdict: "insufficient", explanation: "No reliable assessment is available for this claim." };
+  }
+  return { verdict: verdict as Verdict, explanation: text };
+}
 
 // Finds the sentence in the article, ignoring differences in spacing and quote style.
 function findInArticle(article: string, sentence: string) {
@@ -21,7 +33,7 @@ export function validateClaims(article: string, raw: unknown[]): Claim[] {
   const found: { position: number; claim: Claim }[] = [];
 
   for (const item of raw) {
-    const { claim, originalSentence } = (item ?? {}) as Record<string, unknown>;
+    const { claim, originalSentence, verdict, explanation } = (item ?? {}) as Record<string, unknown>;
     if (typeof claim !== "string" || typeof originalSentence !== "string") continue;
     if (!claim.trim() || !originalSentence.trim() || claim.length > MAX_CLAIM_LENGTH) continue;
 
@@ -31,7 +43,7 @@ export function validateClaims(article: string, raw: unknown[]): Claim[] {
     found.push({
       position: match.index,
       // match[0] is the article's own wording, not the AI's copy of it.
-      claim: { id: randomUUID(), claim: claim.trim(), originalSentence: match[0] },
+      claim: { id: randomUUID(), claim: claim.trim(), originalSentence: match[0], ...assessment(verdict, explanation) },
     });
   }
 
