@@ -6,6 +6,7 @@ export interface ExtractedClaim {
   claim: string;
   originalSentence: string;
   verdict: Verdict;
+  summary: string;
   explanation: string;
 }
 
@@ -14,7 +15,13 @@ export interface Claim extends ExtractedClaim {
   id: string;
 }
 
+// What any AI provider returns for one article.
+export interface Extraction {
+  claims: ExtractedClaim[];
+  hasOpinions: boolean;
+}
+
 // Any AI provider must offer this, so Gemini can be swapped out.
 export interface ClaimExtractor {
-  extractClaims(text: string): Promise<ExtractedClaim[]>;
+  extractClaims(text: string): Promise<Extraction>;
 }

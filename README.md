@@ -22,7 +22,11 @@ curl http://localhost:3000/health
 
 ## Extracting claims
 
-`POST /claims/extract` takes a JSON body with a `text` string of up to 20,000 characters. It returns `{"claims": [{"id", "claim", "originalSentence", "verdict", "explanation"}]}`. Errors return `{"error", "code"}`.
+`POST /claims/extract` takes a JSON body with a `text` string of up to 20,000 characters. It returns `{"claims": [{"id", "claim", "originalSentence", "verdict", "summary", "explanation"}], "hasOpinions"}`. Errors return `{"error", "code"}`.
+
+`hasOpinions` is `true` when the text contains any personal opinion. Opinions are not checked or returned.
+
+`summary` is one short sentence for a card. `explanation` is two to four sentences with the reasoning.
 
 `verdict` is `supported`, `mixed`, `contradicted` or `insufficient`. For now it is the AI model's own judgment: no search is done and no sources are checked, so it can be wrong or out of date.
 

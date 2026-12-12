@@ -17,6 +17,6 @@ export const extractClaims: RequestHandler = async (req, res) => {
     throw new ApiError(400, "text_too_long", `\`text\` must be at most ${MAX_TEXT_LENGTH} characters`);
   }
 
-  const extracted = await extractor.extractClaims(text);
-  res.json({ claims: validateClaims(text, extracted) });
+  const { claims, hasOpinions } = await extractor.extractClaims(text);
+  res.json({ claims: validateClaims(text, claims), hasOpinions });
 };
