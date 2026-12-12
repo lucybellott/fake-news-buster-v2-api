@@ -39,7 +39,7 @@ curl -i http://localhost:3000/claims/extract \
 ## Roadmap
 
 - [x] Extract factual claims from pasted text
-- [x] Verdict and short explanation for each claim, from the Gemini model only (free tier, no web search, knowledge up to about March 2026)
+- [x] Verdict and short explanation for each claim, from the Gemini model only (free tier, no web search, limited knowledge of recent events)
 - [x] Flag personal opinions, which are not fact-checked
 - [ ] Search-backed verdicts with real sources, using an API that can do Google search
 - [ ] Article URL and screenshot input
