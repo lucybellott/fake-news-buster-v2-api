@@ -80,7 +80,7 @@ async function toApiError(response: Response): Promise<ApiError> {
   if (/"(safety|prohibited_content|blocklist)"/.test(body)) {
     return new ApiError(422, "content_blocked", "The AI service declined to analyze this text");
   }
-  if (response.status === 429) {
+  if (response.status === 429 || response.status === 503) {
     return new ApiError(503, "ai_busy", "The AI service is busy. Try again later");
   }
   if (response.status === 401 || response.status === 403) {
