@@ -29,7 +29,8 @@ Make information verification accessible and transparent, encouraging critical t
 - Article URL analysis.
 - Screenshot analysis.
 - Native iOS share extension.
-- Saved analysis history.
+- Saved analysis history. An on-device version is built in the iOS app. A server-side version needs accounts and a database.
+- User accounts and a server-side database, so history follows people across devices.
 - Source-origin tracking.
 - Multilingual analysis.
 - Story monitoring and notifications.
@@ -37,7 +38,7 @@ Make information verification accessible and transparent, encouraging critical t
 
 ## Technical Stack
 
-- iOS: Swift, SwiftUI, MVVM, async/await, URLSession.
+- iOS: Swift, SwiftUI, MVVM, async/await, URLSession, SwiftData for on-device history.
 - Backend: Node.js, Express, TypeScript.
 - AI: Gemini initially, with a swappable provider architecture.
 - Design: Figma and MCP-powered AI agents.
@@ -55,8 +56,8 @@ Make information verification accessible and transparent, encouraging critical t
 
 ## MVP Non-Goals
 
-- Authentication.
-- Persistent database.
+- Authentication (for the MVP).
+- Persistent server-side database (for the MVP).
 - Political bias scoring.
 - Web client.
 - Complex infrastructure.

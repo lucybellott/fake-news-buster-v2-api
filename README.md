@@ -15,7 +15,9 @@ The backend for Fake News Buster, an app that helps people check what they read 
 - [x] Flag personal opinions, which are not fact-checked
 - [ ] Search-backed verdicts with real sources, using an API that can do Google search
 - [ ] Article URL and screenshot input
-- [ ] Saved history and an iOS share extension
+- [x] On-device history in the iOS app (no server storage yet)
+- [ ] Accounts and a database, so history is saved on the server
+- [ ] iOS share extension
 
 ## How it works
 
@@ -59,7 +61,7 @@ text → validate request → Gemini extracts and assesses claims → validate r
 - `verdict` is `supported`, `mixed`, `contradicted` or `insufficient`. For now it is the AI model's own judgment.
 - `summary` is one short sentence for a card. `explanation` is two to four sentences with the reasoning.
 - `hasOpinions` is `true` when the text contains any personal opinion. Opinions are not checked or returned.
-- Errors return `{"error", "code"}`.
+- Errors return `{"error", "code"}`. When the AI service is busy, the API returns `503` with the code `ai_busy`.
 
 ```
 curl -i http://localhost:3000/claims/extract \
